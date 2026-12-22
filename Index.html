@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Barcode Maker</title>
+
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #172033;
+}
+header {
+  background: #123b70;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+header h1 { margin: 0; }
+header p { margin-bottom: 0; }
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px #0001;
+}
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: #1264c5;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button.download { background: #16834a; }
+#preview {
+  margin-top: 25px;
+  min-height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  overflow: auto;
+}
+#preview canvas, #preview svg {
+  max-width: 100%;
+}
+#message {
+  color: #c0392b;
+  margin-top: 12px;
+  text-align: center;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #667085;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Easy Barcode Maker</h1>
+  <p>Create Barcodes & QR Codes Easily</p>
+</header>
+
+<div class="container">
+<div class="panel">
+
+<h2>Barcode Generator</h2>
+
+<label>Enter Text or Product Number</label>
+<input id="data" type="text"
+placeholder="Enter product number or text">
+
+<label>Barcode Type</label>
+<select id="type">
+  <option value="CODE128">Code 128</option>
+  <option value="EAN13">EAN-13</option>
+  <option value="EAN8">EAN-8</option>
+  <option value="CODE39">Code 39</option>
+  <option value="QR">QR Code</option>
+</select>
+
+<button onclick="generate()">Generate Barcode</button>
+
+<div id="message"></div>
+
+<div id="preview">
+  Your barcode will appear here.
+</div>
+
+<button class="download" onclick="downloadCode()">
+Download Barcode
+</button>
+
+</div>
+</div>
+
+<footer>
+  Easy Barcode Maker © 2026
+</footer>
+
+<script>
+let generated = false;
+
+function generate() {
+  const value = document.getElementById("data").value.trim();
+  const type = document.getElementById("type").value;
+  const preview = document.getElementById("preview");
+  const message = document.getElementById("message");
+
+  message.textContent = "";
+  preview.innerHTML = "";
+  generated = false;
+
+  if (!value) {
+    message.textContent = "Please enter a value first.";
+    return;
+  }
+
+  try {
+    if (type === "QR") {
+      new QRCode(preview, {
+        text: value,
+        width: 220,
+        height: 220,
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    } else {
+      const canvas = document.createElement("canvas");
+      preview.appendChild(canvas);
+      JsBarcode(canvas, value, {
+        format: type,
+        width: 2,
+        height: 100,
+        displayValue: true,
+        margin: 10
+      });
+    }
+    generated = true;
+  } catch (error) {
+    preview.innerHTML = "";
+    message.textContent =
+      "Invalid input for this barcode type. Please check your number.";
+  }
+}
+
+function downloadCode() {
+  if (!generated) {
+    alert("Please generate a barcode first.");
+    return;
+  }
+
+  const preview = document.getElementById("preview");
+  let canvas = preview.querySelector("canvas");
+
+  if (!canvas) {
+    const qr = preview.querySelector("canvas");
+    canvas = qr;
+  }
+
+  if (canvas) {
+    const link = document.createElement("a");
+    link.download = "easy-barcode.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  } else {
+    alert("Barcode image is not available.");
+  }
+}
+</script>
+
+</body>
+</html>
