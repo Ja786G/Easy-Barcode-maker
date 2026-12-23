@@ -10,78 +10,134 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
-* { box-sizing: border-box; }
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
+  padding: 0;
+}
+
+body {
   font-family: Arial, sans-serif;
   background: #f1f5f9;
   color: #172033;
 }
+
 header {
   background: #123b70;
   color: white;
-  padding: 22px;
+  padding: 24px 15px;
   text-align: center;
 }
-header h1 { margin: 0; }
-header p { margin-bottom: 0; }
+
+header h1 {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #dbeafe;
+}
+
 .container {
+  width: 95%;
   max-width: 650px;
   margin: 25px auto;
-  padding: 15px;
 }
-.panel {
+
+.card {
   background: white;
   padding: 22px;
-  border-radius: 15px;
-  box-shadow: 0 3px 15px #0001;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #00000012;
+  margin-bottom: 20px;
 }
+
+h2 {
+  color: #123b70;
+  margin-bottom: 18px;
+}
+
 label {
   display: block;
-  margin: 15px 0 7px;
   font-weight: bold;
+  margin: 14px 0 7px;
 }
+
 input, select {
   width: 100%;
   padding: 13px;
-  border: 1px solid #ccd5e1;
+  border: 1px solid #cbd5e1;
   border-radius: 8px;
   font-size: 16px;
+  background: white;
 }
+
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 18px;
-  background: #1264c5;
-  color: white;
-  border: 0;
+  border: none;
+  padding: 13px;
   border-radius: 8px;
   font-size: 16px;
   cursor: pointer;
+  font-weight: bold;
 }
-button.download { background: #16834a; }
-#preview {
-  margin-top: 25px;
-  min-height: 120px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+
+.generate {
+  background: #123b70;
+  color: white;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.download {
+  background: #16a34a;
+  color: white;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.result {
+  background: #f8fafc;
+  border: 1px dashed #94a3b8;
+  padding: 20px 10px;
+  margin-top: 20px;
+  border-radius: 10px;
+  text-align: center;
   overflow: auto;
 }
-#preview canvas, #preview svg {
+
+#barcode {
   max-width: 100%;
+  height: auto;
 }
-#message {
-  color: #c0392b;
-  margin-top: 12px;
-  text-align: center;
+
+#qrcode {
+  display: flex;
+  justify-content: center;
+  margin: auto;
+  min-height: 0;
 }
+
+#qrcode img, #qrcode canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.message {
+  color: #dc2626;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
 footer {
   text-align: center;
   padding: 20px;
-  color: #667085;
+  color: #64748b;
 }
+
 </style>
 </head>
 
@@ -89,115 +145,294 @@ footer {
 
 <header>
   <h1>Easy Barcode Maker</h1>
-  <p>Create Barcodes & QR Codes Easily</p>
+  <p>Simple Barcode & QR Code Generator</p>
 </header>
 
 <div class="container">
-<div class="panel">
 
-<h2>Barcode Generator</h2>
+  <div class="card">
+    <h2>Generate Your Code</h2>
 
-<label>Enter Text or Product Number</label>
-<input id="data" type="text"
-placeholder="Enter product number or text">
+    <label>Choose Code Type</label>
+    <select id="type">
+      <option value="barcode">Barcode</option>
+      <option value="qrcode">QR Code</option>
+    </select>
 
-<label>Barcode Type</label>
-<select id="type">
-  <option value="CODE128">Code 128</option>
-  <option value="EAN13">EAN-13</option>
-  <option value="EAN8">EAN-8</option>
-  <option value="CODE39">Code 39</option>
-  <option value="QR">QR Code</option>
-</select>
+    <label>Enter Your Text / Number</label>
+    <input
+      type="text"
+      id="data"
+      placeholder="Enter text or product number"
+    >
 
-<button onclick="generate()">Generate Barcode</button>
+    <div id="barcodeOptions">
 
-<div id="message"></div>
+      <label>Barcode Format</label>
+      <select id="format">
+        <option value="CODE128">CODE 128</option>
+        <option value="EAN13">EAN-13</option>
+        <option value="UPC">UPC-A</option>
+        <option value="CODE39">CODE 39</option>
+      </select>
 
-<div id="preview">
-  Your barcode will appear here.
-</div>
+      <label>Barcode Color</label>
+      <input type="color" id="barColor" value="#000000">
 
-<button class="download" onclick="downloadCode()">
-Download Barcode
-</button>
+      <label>Background Color</label>
+      <input type="color" id="bgColor" value="#ffffff">
 
-</div>
+      <label>Barcode Width</label>
+      <input type="number" id="barWidth" value="2" min="1" max="5">
+
+    </div>
+
+    <div id="qrOptions" class="hidden">
+
+      <label>QR Code Size</label>
+      <select id="qrSize">
+        <option value="150">150 x 150</option>
+        <option value="200" selected>200 x 200</option>
+        <option value="250">250 x 250</option>
+        <option value="300">300 x 300</option>
+      </select>
+
+      <label>QR Code Color</label>
+      <input type="color" id="qrColor" value="#000000">
+
+    </div>
+
+    <button class="generate" onclick="generateCode()">
+      Generate Code
+    </button>
+
+    <p id="error" class="message"></p>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Your Generated Code</h2>
+
+    <div class="result">
+
+      <svg id="barcode" class="hidden"></svg>
+
+      <div id="qrcode"></div>
+
+      <p id="placeholder">
+        Your code will appear here.
+      </p>
+
+    </div>
+
+    <button class="download" onclick="downloadCode()">
+      Download PNG
+    </button>
+
+  </div>
+
 </div>
 
 <footer>
-  Easy Barcode Maker © 2026
+  © 2026 Easy Barcode Maker
+  <br>
+  Create Barcodes & QR Codes Easily
 </footer>
 
 <script>
-let generated = false;
 
-function generate() {
+const type = document.getElementById("type");
+const barcodeOptions = document.getElementById("barcodeOptions");
+const qrOptions = document.getElementById("qrOptions");
+
+type.addEventListener("change", function() {
+
+  if (this.value === "barcode") {
+    barcodeOptions.classList.remove("hidden");
+    qrOptions.classList.add("hidden");
+  } else {
+    qrOptions.classList.remove("hidden");
+    barcodeOptions.classList.add("hidden");
+  }
+
+  document.getElementById("barcode").classList.add("hidden");
+  document.getElementById("qrcode").innerHTML = "";
+  document.getElementById("placeholder").classList.remove("hidden");
+  document.getElementById("error").textContent = "";
+
+});
+
+function generateCode() {
+
   const value = document.getElementById("data").value.trim();
-  const type = document.getElementById("type").value;
-  const preview = document.getElementById("preview");
-  const message = document.getElementById("message");
+  const error = document.getElementById("error");
 
-  message.textContent = "";
-  preview.innerHTML = "";
-  generated = false;
+  error.textContent = "";
 
   if (!value) {
-    message.textContent = "Please enter a value first.";
+    error.textContent = "Please enter text or number first.";
     return;
   }
 
-  try {
-    if (type === "QR") {
-      new QRCode(preview, {
-        text: value,
-        width: 220,
-        height: 220,
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    } else {
-      const canvas = document.createElement("canvas");
-      preview.appendChild(canvas);
-      JsBarcode(canvas, value, {
-        format: type,
-        width: 2,
-        height: 100,
+  document.getElementById("placeholder").classList.add("hidden");
+
+  if (type.value === "barcode") {
+
+    try {
+
+      const format = document.getElementById("format").value;
+
+      if (format === "EAN13" &&
+          !/^\d{12,13}$/.test(value)) {
+        throw new Error("EAN-13 requires 12 or 13 digits.");
+      }
+
+      if (format === "UPC" &&
+          !/^\d{11,12}$/.test(value)) {
+        throw new Error("UPC-A requires 11 or 12 digits.");
+      }
+
+      const barcode = document.getElementById("barcode");
+
+      document.getElementById("qrcode").innerHTML = "";
+
+      JsBarcode("#barcode", value, {
+        format: format,
+        lineColor: document.getElementById("barColor").value,
+        background: document.getElementById("bgColor").value,
+        width: Number(document.getElementById("barWidth").value),
+        height: 90,
         displayValue: true,
         margin: 10
       });
+
+      barcode.classList.remove("hidden");
+
+    } catch (e) {
+
+      error.textContent = e.message || "Invalid barcode data.";
+      document.getElementById("placeholder").classList.remove("hidden");
+
     }
-    generated = true;
-  } catch (error) {
-    preview.innerHTML = "";
-    message.textContent =
-      "Invalid input for this barcode type. Please check your number.";
+
+  } else {
+
+    const qr = document.getElementById("qrcode");
+    qr.innerHTML = "";
+
+    document.getElementById("barcode").classList.add("hidden");
+
+    try {
+
+      new QRCode(qr, {
+        text: value,
+        width: Number(document.getElementById("qrSize").value),
+        height: Number(document.getElementById("qrSize").value),
+        colorDark: document.getElementById("qrColor").value,
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+    } catch (e) {
+
+      error.textContent = "Could not generate QR code.";
+      document.getElementById("placeholder").classList.remove("hidden");
+
+    }
+
   }
+
 }
 
 function downloadCode() {
-  if (!generated) {
-    alert("Please generate a barcode first.");
-    return;
-  }
 
-  const preview = document.getElementById("preview");
-  let canvas = preview.querySelector("canvas");
+  if (type.value === "barcode") {
 
-  if (!canvas) {
-    const qr = preview.querySelector("canvas");
-    canvas = qr;
-  }
+    const svg = document.getElementById("barcode");
 
-  if (canvas) {
-    const link = document.createElement("a");
-    link.download = "easy-barcode.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
+    if (svg.classList.contains("hidden")) {
+      alert("Please generate a barcode first.");
+      return;
+    }
+
+    const xml = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([xml], {
+      type: "image/svg+xml;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+
+    img.onload = function() {
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth * 2;
+      canvas.height = img.naturalHeight * 2;
+
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = document.getElementById("bgColor").value;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(function(png) {
+        if (!png) {
+          alert("PNG conversion failed.");
+          URL.revokeObjectURL(url);
+          return;
+        }
+
+        saveFile(png, "easy-barcode.png");
+        URL.revokeObjectURL(url);
+      }, "image/png");
+
+    };
+
+    img.onerror = function() {
+      alert("Could not convert barcode to PNG.");
+      URL.revokeObjectURL(url);
+    };
+
+    img.src = url;
+
   } else {
-    alert("Barcode image is not available.");
+
+    const qr = document.getElementById("qrcode");
+    const canvas = qr.querySelector("canvas");
+
+    if (canvas) {
+      canvas.toBlob(function(blob) {
+        if (blob) saveFile(blob, "easy-qrcode.png");
+      }, "image/png");
+      return;
+    }
+
+    const img = qr.querySelector("img");
+
+    if (img) {
+      const link = document.createElement("a");
+      link.href = img.src;
+      link.download = "easy-qrcode.png";
+      link.click();
+    } else {
+      alert("Please generate a QR code first.");
+    }
+
   }
+
 }
+
+function saveFile(blob, filename) {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(blob);
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 </script>
 
 </body>
 </html>
+
