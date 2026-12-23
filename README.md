@@ -1,2 +1,2 @@
 # Easy-barcode-maker
-Easy Barcode Maker - Responsive Barcode Generator 
+Easy Barcode Maker - Responsive Barcode Generator  
