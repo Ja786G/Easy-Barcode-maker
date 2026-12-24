@@ -1,1607 +1,690 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#123b70">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b52">
+  <meta name="description" content="Create professional barcodes and QR codes online. Generate bulk barcodes, scan codes, design product labels, print labels, and download PNG, SVG, and PDF files with Easy Barcode Maker.">
+  <meta name="keywords" content="barcode generator, QR code generator, bulk barcode generator, barcode scanner, label maker, barcode label printing, free barcode maker">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="Easy Barcode Maker">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Easy Barcode Maker - Barcode & QR Code Generator">
+  <meta property="og:description" content="Generate barcodes and QR codes, create bulk barcodes, scan codes, and print professional product labels.">
+  <meta property="og:site_name" content="Easy Barcode Maker">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Easy Barcode Maker">
+  <meta name="twitter:description" content="Free online barcode and QR code generator with bulk generation, scanner, and label printing.">
+  <title>Easy Barcode Maker - Free Barcode & QR Code Generator</title>
 
-<title>Easy Barcode Maker | Javed Ahmad</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
 
-<!-- Barcode Library -->
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
-<!-- QR Code Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-<!-- Scanner Library -->
-<script src="https://unpkg.com/html5-qrcode"></script>
-
-<!-- PDF Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #172033;
-}
-
-header {
-  background: #123b70;
-  color: white;
-  text-align: center;
-  padding: 25px 12px;
-}
-
-header h1 {
-  font-size: 28px;
-  margin-bottom: 8px;
-}
-
-header p {
-  color: #dbeafe;
-}
-
-.lang {
-  background: white;
-  color: #123b70;
-  margin-top: 14px;
-}
-
-.container {
-  width: 95%;
-  max-width: 850px;
-  margin: 25px auto;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  box-shadow: 0 3px 15px #00000012;
-  margin-bottom: 20px;
-}
-
-h2 {
-  color: #123b70;
-  margin-bottom: 18px;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin: 14px 0 7px;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
-  background: white;
-}
-
-input[type=color] {
-  height: 48px;
-  padding: 5px;
-}
-
-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-button {
-  border: none;
-  padding: 13px 15px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.primary {
-  background: #123b70;
-  color: white;
-  width: 100%;
-  margin-top: 17px;
-}
-
-.green {
-  background: #16a34a;
-  color: white;
-}
-
-.blue {
-  background: #2563eb;
-  color: white;
-}
-
-.gray {
-  background: #64748b;
-  color: white;
-}
-
-.red {
-  background: #dc2626;
-  color: white;
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.tabs button {
-  background: #dbeafe;
-  color: #123b70;
-}
-
-.tabs button.active {
-  background: #123b70;
-  color: white;
-}
-
-.panel {
-  display: none;
-}
-
-.panel.active {
-  display: block;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.result {
-  background: #f8fafc;
-  border: 1px dashed #94a3b8;
-  padding: 20px 10px;
-  margin-top: 20px;
-  border-radius: 10px;
-  text-align: center;
-  overflow: auto;
-  min-height: 100px;
-}
-
-#barcode {
-  max-width: 100%;
-  height: auto;
-}
-
-#qrcode {
-  display: flex;
-  justify-content: center;
-}
-
-#qrcode img,
-#qrcode canvas {
-  max-width: 100%;
-  height: auto;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.actions button {
-  width: 100%;
-}
-
-.message {
-  color: #dc2626;
-  margin-top: 12px;
-  font-size: 14px;
-}
-
-.small {
-  font-size: 13px;
-  color: #64748b;
-  margin-top: 8px;
-}
-
-.bulk-item {
-  background: #f8fafc;
-  border: 1px solid #ddd;
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 8px;
-  text-align: center;
-  overflow: auto;
-}
-
-.bulk-item svg {
-  max-width: 100%;
-  height: auto;
-}
-
-.history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 0;
-  border-bottom: 1px solid #eee;
-  overflow-wrap: anywhere;
-}
-
-.history-item button {
-  padding: 9px;
-  flex-shrink: 0;
-}
-
-#reader {
-  width: 100%;
-  max-width: 500px;
-  margin: 18px auto;
-}
-
-.label-preview {
-  border: 1px dashed #94a3b8;
-  padding: 15px;
-  text-align: center;
-  margin-top: 20px;
-  background: white;
-  color: #111;
-  overflow: hidden;
-}
-
-.label-preview svg {
-  max-width: 100%;
-  height: auto;
-}
-
-footer {
-  text-align: center;
-  padding: 25px 10px;
-  color: #64748b;
-  line-height: 1.7;
-}
-
-[dir="rtl"] {
-  text-align: right;
-}
-
-[dir="rtl"] .tabs {
-  direction: rtl;
-}
-
-@media(max-width:480px) {
-  .tabs {
-    grid-template-columns: repeat(2, 1fr);
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Easy Barcode Maker",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "description": "An online barcode and QR code generator with bulk generation, scanning, label design, and printing.",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
   }
+  </script>
 
-  .card {
-    padding: 16px;
-  }
-
-  header h1 {
-    font-size: 24px;
-  }
-}
-
-/* PRINT SETTINGS */
-
-@media print {
-  @page {
-    margin: 10mm;
-  }
-
-  body.print-label * {
-    visibility: hidden !important;
-  }
-
-  body.print-label #printArea,
-  body.print-label #printArea * {
-    visibility: visible !important;
-  }
-
-  body.print-label #printArea {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    margin: 0;
-  }
-
-  body.print-bulk * {
-    visibility: hidden !important;
-  }
-
-  body.print-bulk #bulkResults,
-  body.print-bulk #bulkResults * {
-    visibility: visible !important;
-  }
-
-  body.print-bulk #bulkResults {
-    position: absolute;
-    top: 10px;
-    left: 0;
-    width: 100%;
-  }
-}
-</style>
+  <style>
+    :root {
+      --navy:#102b52; --navy-2:#173e70; --blue:#2563eb; --blue-soft:#eaf1ff;
+      --ink:#17243a; --muted:#6b7890; --line:#e3e9f2; --bg:#f4f7fc;
+      --white:#fff; --green:#159957; --red:#d94343; --shadow:0 14px 40px rgba(16,43,82,.08);
+      --radius:20px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    .topbar { background:linear-gradient(120deg,#102b52,#1d4d82); color:#fff; padding:22px 18px 26px; }
+    .topbar-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { display:flex; align-items:center; gap:13px; min-width:0; }
+    .brand-mark { width:46px; height:46px; flex:0 0 46px; border-radius:14px; display:grid; place-items:center; background:#ffffff20; border:1px solid #ffffff35; font-size:24px; }
+    .brand h1 { margin:0; font-size:clamp(21px,4vw,29px); letter-spacing:-.7px; }
+    .brand p { margin:5px 0 0; color:#d4e2f5; font-size:13px; }
+    .lang-btn { border:1px solid #ffffff55; color:white; background:#ffffff16; padding:10px 14px; border-radius:12px; font-weight:700; white-space:nowrap; }
+    .wrap { width:min(1120px,94%); margin:26px auto 50px; }
+    .hero { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:8px 2px 22px; }
+    .hero h2 { font-size:clamp(23px,4vw,31px); letter-spacing:-.8px; margin:0 0 7px; color:var(--navy); }
+    .hero p { color:var(--muted); margin:0; line-height:1.6; }
+    .status { display:inline-flex; align-items:center; gap:8px; color:#147b4a; background:#e8f8ef; padding:9px 12px; border-radius:999px; font-size:12px; font-weight:800; white-space:nowrap; }
+    .dot { width:7px; height:7px; background:#19a45b; border-radius:50%; }
+    .tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:20px; }
+    .tab { border:1px solid var(--line); background:#fff; color:#38506f; border-radius:14px; padding:14px 10px; font-weight:750; box-shadow:0 3px 12px #102b5208; transition:.2s; }
+    .tab:hover { transform:translateY(-1px); border-color:#b8c9e3; }
+    .tab.active { background:var(--navy); color:#fff; border-color:var(--navy); box-shadow:0 8px 18px #102b5228; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .card { background:var(--white); border:1px solid #edf1f7; border-radius:var(--radius); padding:clamp(18px,3vw,28px); box-shadow:var(--shadow); }
+    .card-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:20px; }
+    .card h2 { margin:0; color:var(--navy); font-size:clamp(21px,3vw,27px); letter-spacing:-.5px; }
+    .sub { color:var(--muted); font-size:13px; margin:7px 0 0; line-height:1.5; }
+    .field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+    .field { min-width:0; margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:800; color:#34445d; margin:0 0 8px; }
+    input,select,textarea { width:100%; border:1px solid #d7dfeb; background:#fff; color:var(--ink); border-radius:12px; padding:13px 14px; outline:none; transition:border .2s,box-shadow .2s; }
+    input:focus,select:focus,textarea:focus { border-color:#6694db; box-shadow:0 0 0 3px #2563eb18; }
+    input[type=color] { height:48px; padding:5px; }
+    textarea { min-height:145px; resize:vertical; line-height:1.65; }
+    .hint { font-size:12px; color:var(--muted); margin-top:7px; }
+    .btn { border:0; border-radius:12px; padding:13px 16px; font-weight:800; transition:transform .15s,filter .15s; }
+    .btn:hover { filter:brightness(1.04); transform:translateY(-1px); }
+    .btn:active { transform:translateY(0); }
+    .primary { background:var(--navy); color:#fff; }
+    .blue { background:var(--blue); color:#fff; }
+    .green { background:var(--green); color:#fff; }
+    .gray { background:#edf1f7; color:#34445d; }
+    .danger { background:#fff0f0; color:#bd3030; }
+    .wide { width:100%; margin-top:8px; }
+    .actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+    .result { min-height:150px; margin-top:20px; padding:22px 12px; border:1px dashed #b9c7d9; border-radius:16px; background:#f9fbfe; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; overflow:auto; text-align:center; }
+    #barcode { max-width:100%; height:auto; }
+    #qrcode { display:flex; justify-content:center; align-items:center; }
+    #qrcode img,#qrcode canvas { max-width:100%; height:auto; }
+    .placeholder { color:#8a97aa; font-size:14px; }
+    .message { margin:12px 0 0; color:var(--red); font-size:13px; font-weight:650; }
+    .success { color:#13834d; }
+    .hidden { display:none!important; }
+    .bulk-item { background:#fbfcff; border:1px solid var(--line); border-radius:14px; padding:14px 10px; margin-top:12px; text-align:center; overflow:auto; }
+    .bulk-item svg { max-width:100%; height:auto; }
+    .bulk-item .code-value { font-size:13px; font-weight:800; color:#42536c; margin-bottom:8px; }
+    .bulk-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .history-item { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding:13px 0; }
+    .history-value { font-weight:800; overflow-wrap:anywhere; }
+    .history-meta { font-size:12px; color:var(--muted); margin-top:4px; }
+    .history-item button { flex:0 0 auto; padding:9px 12px; }
+    #reader { width:100%; max-width:520px; margin:18px auto; overflow:hidden; border-radius:14px; }
+    .label-preview { width:60mm; max-width:100%; min-height:35mm; margin:18px 0; padding:10px; border:1px dashed #aab8ca; border-radius:8px; background:white; color:#111; text-align:center; overflow:hidden; }
+    .label-preview svg { max-width:100%; height:auto; }
+    .footer { text-align:center; padding:24px 10px; color:#7a8799; font-size:12px; line-height:1.8; }
+    .feature-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+    .feature { background:#fff; border:1px solid var(--line); border-radius:15px; padding:15px; }
+    .feature strong { display:block; color:var(--navy); font-size:13px; margin-bottom:5px; }
+    .feature span { color:var(--muted); font-size:12px; line-height:1.5; }
+    [dir="rtl"] body,[dir="rtl"] { text-align:right; }
+    [dir="rtl"] .history-item { flex-direction:row-reverse; }
+    [dir="rtl"] .brand { flex-direction:row-reverse; }
+    [dir="rtl"] .card-head,[dir="rtl"] .hero { direction:rtl; }
+    @media(max-width:720px) {
+      .tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tabs .tab:last-child { grid-column:span 2; }
+      .hero { align-items:flex-start; flex-direction:column; }
+      .field-grid { grid-template-columns:1fr; }
+      .feature-strip { grid-template-columns:1fr; }
+    }
+    @media(max-width:420px) {
+      .topbar-inner { align-items:flex-start; }
+      .brand-mark { width:40px;height:40px;flex-basis:40px; }
+      .lang-btn { padding:9px 10px;font-size:12px; }
+      .actions { grid-template-columns:1fr 1fr; }
+      .actions .btn:last-child { grid-column:span 2; }
+      .bulk-grid { grid-template-columns:1fr; }
+    }
+    @media print {
+      body { background:#fff!important; }
+      body.print-label * { visibility:hidden!important; }
+      body.print-label #printArea,body.print-label #printArea * { visibility:visible!important; }
+      body.print-label #printArea { position:absolute; left:0; top:0; margin:0; border:0; }
+      body.print-bulk * { visibility:hidden!important; }
+      body.print-bulk #bulkResults,body.print-bulk #bulkResults * { visibility:visible!important; }
+      body.print-bulk #bulkResults { position:absolute; left:0; top:0; width:100%; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+      body.print-bulk .bulk-item { break-inside:avoid; border:1px solid #ddd; }
+      .no-print,.topbar,.tabs,.hero,.footer { display:none!important; }
+    }
+  </style>
 </head>
-
 <body>
-
-<header>
-  <h1>Easy Barcode Maker</h1>
-  <p id="subtitle">Barcode & QR Code Generator</p>
-
-  <button class="lang" onclick="toggleLanguage()">
-    اردو / English
-  </button>
-</header>
-
-<div class="container">
-
-<!-- NAVIGATION -->
-
-<div class="tabs no-print">
-
-<button class="active" onclick="showTab('generator',this)"
-data-en="Generator" data-ur="جنریٹر">Generator</button>
-
-<button onclick="showTab('bulk',this)"
-data-en="Bulk Codes" data-ur="بلک کوڈز">Bulk Codes</button>
-
-<button onclick="showTab('scanner',this)"
-data-en="Scanner" data-ur="اسکینر">Scanner</button>
-
-<button onclick="showTab('label',this)"
-data-en="Label Print" data-ur="لیبل پرنٹ">Label Print</button>
-
-<button onclick="showTab('history',this)"
-data-en="History" data-ur="ہسٹری">History</button>
-
-</div>
-
-<!-- GENERATOR -->
-
-<section id="generator" class="panel active">
-
-<div class="card">
-
-<h2 data-en="Generate Your Code"
-data-ur="اپنا کوڈ بنائیں">Generate Your Code</h2>
-
-<label data-en="Choose Code Type"
-data-ur="کوڈ کی قسم منتخب کریں">Choose Code Type</label>
-
-<select id="type">
-<option value="barcode">Barcode</option>
-<option value="qrcode">QR Code</option>
-</select>
-
-<label data-en="Enter Text / Number"
-data-ur="متن یا نمبر لکھیں">Enter Text / Number</label>
-
-<input type="text" id="data"
-placeholder="Enter text or product number">
-
-<div id="barcodeOptions">
-
-<label data-en="Barcode Format"
-data-ur="بارکوڈ فارمیٹ">Barcode Format</label>
-
-<select id="format">
-<option value="CODE128">CODE 128</option>
-<option value="CODE39">CODE 39</option>
-<option value="EAN13">EAN-13</option>
-<option value="EAN8">EAN-8</option>
-<option value="UPC">UPC-A</option>
-<option value="ITF14">ITF-14</option>
-<option value="MSI">MSI</option>
-</select>
-
-<label data-en="Barcode Color"
-data-ur="بارکوڈ کا رنگ">Barcode Color</label>
-
-<input type="color" id="barColor" value="#000000">
-
-<label data-en="Background Color"
-data-ur="پس منظر کا رنگ">Background Color</label>
-
-<input type="color" id="bgColor" value="#ffffff">
-
-<label data-en="Barcode Width"
-data-ur="بارکوڈ کی چوڑائی">Barcode Width</label>
-
-<input type="number" id="barWidth"
-value="2" min="1" max="5">
-
-</div>
-
-<div id="qrOptions" class="hidden">
-
-<label data-en="QR Code Size"
-data-ur="QR کوڈ کا سائز">QR Code Size</label>
-
-<select id="qrSize">
-<option value="150">150 x 150</option>
-<option value="200" selected>200 x 200</option>
-<option value="250">250 x 250</option>
-<option value="300">300 x 300</option>
-</select>
-
-<label data-en="QR Code Color"
-data-ur="QR کوڈ کا رنگ">QR Code Color</label>
-
-<input type="color" id="qrColor" value="#000000">
-
-</div>
-
-<button class="primary" onclick="generateCode()"
-data-en="Generate Code" data-ur="کوڈ بنائیں">
-Generate Code
-</button>
-
-<p id="error" class="message"></p>
-
-<div class="result">
-
-<svg id="barcode" class="hidden"></svg>
-
-<div id="qrcode"></div>
-
-<p id="placeholder">Your code will appear here.</p>
-
-</div>
-
-<div class="actions no-print">
-
-<button class="green" onclick="downloadPNG()">
-Download PNG
-</button>
-
-<button class="blue" onclick="downloadSVG()">
-Download SVG
-</button>
-
-<button class="gray" onclick="downloadPDF()">
-Download PDF
-</button>
-
-</div>
-
-</div>
-</section>
-
-<!-- BULK GENERATOR -->
-
-<section id="bulk" class="panel">
-
-<div class="card">
-
-<h2 data-en="Bulk Barcode Generator"
-data-ur="ایک ساتھ کئی بارکوڈ بنائیں">
-Bulk Barcode Generator
-</h2>
-
-<label data-en="Enter one number per line"
-data-ur="ہر لائن میں ایک نمبر لکھیں">
-Enter one number per line
-</label>
-
-<textarea id="bulkData"
-placeholder="10001&#10;10002&#10;10003"></textarea>
-
-<label data-en="Barcode Format"
-data-ur="بارکوڈ فارمیٹ">Barcode Format</label>
-
-<select id="bulkFormat">
-<option value="CODE128">CODE 128</option>
-<option value="CODE39">CODE 39</option>
-<option value="EAN13">EAN-13</option>
-<option value="EAN8">EAN-8</option>
-<option value="UPC">UPC-A</option>
-</select>
-
-<button class="primary" onclick="generateBulk()">
-Generate All
-</button>
-
-<p id="bulkMessage" class="message"></p>
-
-<div id="bulkResults"></div>
-
-<div class="actions no-print">
-
-<button class="green" onclick="downloadBulkPDF()">
-Bulk PDF
-</button>
-
-<button class="blue" onclick="printBulk()">
-Print All
-</button>
-
-</div>
-
-</div>
-</section>
-
-<!-- SCANNER -->
-
-<section id="scanner" class="panel">
-
-<div class="card">
-
-<h2 data-en="Barcode & QR Scanner"
-data-ur="بارکوڈ اور QR اسکینر">
-Barcode & QR Scanner
-</h2>
-
-<p data-en="Allow camera access to scan a code."
-data-ur="کوڈ اسکین کرنے کے لیے کیمرے کی اجازت دیں۔">
-Allow camera access to scan a code.
-</p>
-
-<button class="primary" onclick="startScanner()">
-Start Scanner
-</button>
-
-<button class="gray primary" onclick="stopScanner()">
-Stop Scanner
-</button>
-
-<div id="reader"></div>
-
-<label>Scanned Result</label>
-
-<input id="scanResult" readonly
-placeholder="Scanned text will appear here">
-
-<button class="green primary" onclick="copyScan()">
-Copy Result
-</button>
-
-</div>
-</section>
-
-<!-- LABEL DESIGN -->
-
-<section id="label" class="panel">
-
-<div class="card">
-
-<h2 data-en="Label Design & Printing"
-data-ur="لیبل ڈیزائن اور پرنٹنگ">
-Label Design & Printing
-</h2>
-
-<label>Product Name</label>
-
-<input id="productName" placeholder="Product name">
-
-<label>Price</label>
-
-<input id="productPrice" placeholder="Price">
-
-<label>Barcode Number</label>
-
-<input id="labelCode" placeholder="Enter code">
-
-<label>Label Width (mm)</label>
-
-<input id="labelWidth" type="number"
-value="60" min="20" max="200">
-
-<button class="primary" onclick="makeLabel()">
-Create Label
-</button>
-
-<div id="printArea" class="label-preview">
-
-<strong id="previewName">Product Name</strong>
-
-<p id="previewPrice">Price</p>
-
-<svg id="labelBarcode"></svg>
-
-</div>
-
-<button class="green primary no-print"
-onclick="printLabel()">
-Print Label
-</button>
-
-</div>
-</section>
-
-<!-- HISTORY -->
-
-<section id="history" class="panel">
-
-<div class="card">
-
-<h2 data-en="Barcode History"
-data-ur="بارکوڈ ہسٹری">
-Barcode History
-</h2>
-
-<p class="small">
-Saved on this device only.
-</p>
-
-<div id="historyList"></div>
-
-<button class="red primary"
-onclick="clearHistory()">
-Clear History
-</button>
-
-</div>
-</section>
-
-</div>
-
-<footer>
-© 2026 Javed Ahmad
-<br>
-Easy Barcode Maker
-<br>
-All Rights Reserved
-</footer>
-
-<script>
-
-// ==================================
-// GLOBAL VARIABLES
-// ==================================
-
-let currentKind = "";
-let currentValue = "";
-let currentFormat = "CODE128";
-
-let scanner = null;
-let bulkCodes = [];
-let language = "en";
-
-const $ = id => document.getElementById(id);
-
-// ==================================
-// NAVIGATION
-// ==================================
-
-function showTab(id, button) {
-
-  document.querySelectorAll(".panel")
-    .forEach(p => p.classList.remove("active"));
-
-  $(id).classList.add("active");
-
-  document.querySelectorAll(".tabs button")
-    .forEach(b => b.classList.remove("active"));
-
-  button.classList.add("active");
-
-  if (id === "history") {
-    renderHistory();
-  }
-
-  if (id !== "scanner") {
-    stopScanner();
-  }
-}
-
-// ==================================
-// CODE TYPE
-// ==================================
-
-$("type").addEventListener("change", function() {
-
-  const qr = this.value === "qrcode";
-
-  $("barcodeOptions").classList.toggle("hidden", qr);
-  $("qrOptions").classList.toggle("hidden", !qr);
-
-  $("barcode").classList.add("hidden");
-  $("qrcode").innerHTML = "";
-
-  $("placeholder").classList.remove("hidden");
-  $("error").textContent = "";
-
-  currentKind = "";
-
-});
-
-// ==================================
-// BARCODE GENERATOR
-// ==================================
-
-function makeBarcode(target, value, format) {
-
-  JsBarcode(target, value, {
-
-    format: format,
-
-    lineColor: $("barColor").value,
-
-    background: $("bgColor").value,
-
-    width: Number($("barWidth").value),
-
-    height: 90,
-
-    displayValue: true,
-
-    margin: 10
-
-  });
-
-}
-
-function validateBarcode(value, format) {
-
-  if (format === "EAN13" && !/^\d{12,13}$/.test(value)) {
-    throw Error("EAN-13 requires 12 or 13 digits.");
-  }
-
-  if (format === "EAN8" && !/^\d{7,8}$/.test(value)) {
-    throw Error("EAN-8 requires 7 or 8 digits.");
-  }
-
-  if (format === "UPC" && !/^\d{11,12}$/.test(value)) {
-    throw Error("UPC-A requires 11 or 12 digits.");
-  }
-
-  if (format === "ITF14" && !/^\d{13,14}$/.test(value)) {
-    throw Error("ITF-14 requires 13 or 14 digits.");
-  }
-
-}
-
-// ==================================
-// GENERATE CODE
-// ==================================
-
-function generateCode() {
-
-  const value = $("data").value.trim();
-
-  $("error").textContent = "";
-
-  if (!value) {
-    $("error").textContent = "Please enter text or number.";
-    return;
-  }
-
-  try {
-
-    $("qrcode").innerHTML = "";
-    $("barcode").classList.add("hidden");
-
-    if ($("type").value === "barcode") {
-
-      const format = $("format").value;
-
-      validateBarcode(value, format);
-
-      makeBarcode("#barcode", value, format);
-
-      $("barcode").classList.remove("hidden");
-
-      currentKind = "barcode";
-      currentFormat = format;
-
-    } else {
-
-      new QRCode($("qrcode"), {
-
-        text: value,
-
-        width: Number($("qrSize").value),
-
-        height: Number($("qrSize").value),
-
-        colorDark: $("qrColor").value,
-
-        colorLight: "#ffffff",
-
-        correctLevel: QRCode.CorrectLevel.H
-
-      });
-
-      currentKind = "qrcode";
-
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">▥</div>
+        <div>
+          <h1>Easy Barcode Maker</h1>
+          <p id="subtitle">Barcode & QR Code Generator</p>
+        </div>
+      </div>
+      <button class="lang-btn no-print" id="languageButton" type="button">اردو / English</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h2 data-en="Create codes. Print smarter." data-ur="آسانی سے کوڈ بنائیں اور پرنٹ کریں۔">Create codes. Print smarter.</h2>
+        <p data-en="A simple workspace for barcodes, QR codes, bulk labels and scanning." data-ur="بارکوڈ، کیو آر کوڈ، بلک لیبل اور اسکیننگ کے لیے آسان ٹول۔">A simple workspace for barcodes, QR codes, bulk labels and scanning.</p>
+      </div>
+      <div class="status"><span class="dot"></span><span data-en="Ready to create" data-ur="استعمال کے لیے تیار">Ready to create</span></div>
+    </section>
+
+    <nav class="tabs no-print" aria-label="Main tools">
+      <button class="tab active" data-tab="generator" type="button">▥ <span data-en="Generator" data-ur="جنریٹر">Generator</span></button>
+      <button class="tab" data-tab="bulk" type="button">▤ <span data-en="Bulk Codes" data-ur="بلک کوڈز">Bulk Codes</span></button>
+      <button class="tab" data-tab="scanner" type="button">⌗ <span data-en="Scanner" data-ur="اسکینر">Scanner</span></button>
+      <button class="tab" data-tab="label" type="button">▧ <span data-en="Label Print" data-ur="لیبل پرنٹ">Label Print</span></button>
+      <button class="tab" data-tab="history" type="button">◷ <span data-en="History" data-ur="ہسٹری">History</span></button>
+    </nav>
+
+    <section id="generator" class="panel active">
+      <div class="card">
+        <div class="card-head"><div><h2 data-en="Barcode & QR Generator" data-ur="بارکوڈ اور کیو آر جنریٹر">Barcode & QR Generator</h2><p class="sub" data-en="Generate a clean, downloadable code in seconds." data-ur="چند سیکنڈ میں اپنا کوڈ بنائیں اور ڈاؤن لوڈ کریں۔">Generate a clean, downloadable code in seconds.</p></div></div>
+        <div class="field-grid">
+          <div class="field"><label for="type" data-en="Code type" data-ur="کوڈ کی قسم">Code type</label><select id="type"><option value="barcode">Barcode</option><option value="qrcode">QR Code</option></select></div>
+          <div class="field"><label for="data" data-en="Text or number" data-ur="متن یا نمبر">Text or number</label><input id="data" type="text" maxlength="500" placeholder="Enter text or product number"></div>
+        </div>
+        <div id="barcodeOptions">
+          <div class="field-grid">
+            <div class="field"><label for="format" data-en="Barcode format" data-ur="بارکوڈ فارمیٹ">Barcode format</label><select id="format"><option value="CODE128">CODE 128</option><option value="CODE39">CODE 39</option><option value="EAN13">EAN-13</option><option value="EAN8">EAN-8</option><option value="UPC">UPC-A</option><option value="ITF14">ITF-14</option><option value="MSI">MSI</option><option value="codabar">Codabar</option></select></div>
+            <div class="field"><label for="barWidth" data-en="Bar width" data-ur="بار کی چوڑائی">Bar width</label><select id="barWidth"><option value="1">Narrow</option><option value="2" selected>Normal</option><option value="3">Wide</option><option value="4">Extra wide</option></select></div>
+            <div class="field"><label for="barColor" data-en="Barcode color" data-ur="بارکوڈ کا رنگ">Barcode color</label><input type="color" id="barColor" value="#111827"></div>
+            <div class="field"><label for="bgColor" data-en="Background color" data-ur="پس منظر کا رنگ">Background color</label><input type="color" id="bgColor" value="#ffffff"></div>
+          </div>
+        </div>
+        <div id="qrOptions" class="hidden">
+          <div class="field-grid">
+            <div class="field"><label for="qrSize" data-en="QR size" data-ur="کیو آر سائز">QR size</label><select id="qrSize"><option value="150">150 × 150</option><option value="200" selected>200 × 200</option><option value="250">250 × 250</option><option value="300">300 × 300</option></select></div>
+            <div class="field"><label for="qrColor" data-en="QR color" data-ur="کیو آر رنگ">QR color</label><input type="color" id="qrColor" value="#111827"></div>
+          </div>
+        </div>
+        <button class="btn primary wide" id="generateButton" type="button" data-en="Generate Code" data-ur="کوڈ بنائیں">Generate Code</button>
+        <p id="error" class="message" role="alert"></p>
+        <div class="result" id="singleResult">
+          <svg id="barcode" class="hidden" role="img" aria-label="Generated barcode"></svg>
+          <div id="qrcode"></div>
+          <p id="placeholder" class="placeholder" data-en="Your generated code will appear here." data-ur="آپ کا تیار کردہ کوڈ یہاں نظر آئے گا۔">Your generated code will appear here.</p>
+        </div>
+        <div class="actions no-print">
+          <button class="btn green" id="pngButton" type="button">Download PNG</button>
+          <button class="btn blue" id="svgButton" type="button">Download SVG</button>
+          <button class="btn gray" id="pdfButton" type="button">Download PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bulk" class="panel">
+      <div class="card">
+        <div class="card-head"><div><h2 data-en="Bulk Barcode Generator" data-ur="ایک ساتھ کئی بارکوڈ بنائیں">Bulk Barcode Generator</h2><p class="sub" data-en="Paste one product number per line. Up to 200 codes per batch." data-ur="ہر لائن میں ایک پروڈکٹ نمبر لکھیں۔ ایک بار میں 200 کوڈ تک۔">Paste one product number per line. Up to 200 codes per batch.</p></div></div>
+        <div class="field"><label for="bulkData" data-en="Product numbers (one per line)" data-ur="پروڈکٹ نمبر (ہر لائن میں ایک)">Product numbers (one per line)</label><textarea id="bulkData" spellcheck="false">10001
+10002
+10003</textarea><div class="hint" data-en="Example numbers are pre-filled. Replace them with your own list." data-ur="مثالی نمبر پہلے سے موجود ہیں۔ انہیں اپنے نمبروں سے بدل دیں۔">Example numbers are pre-filled. Replace them with your own list.</div></div>
+        <div class="field"><label for="bulkFormat" data-en="Barcode format" data-ur="بارکوڈ فارمیٹ">Barcode format</label><select id="bulkFormat"><option value="CODE128">CODE 128</option><option value="CODE39">CODE 39</option><option value="EAN13">EAN-13</option><option value="EAN8">EAN-8</option><option value="UPC">UPC-A</option><option value="ITF14">ITF-14</option><option value="MSI">MSI</option><option value="codabar">Codabar</option></select></div>
+        <button class="btn primary wide" id="bulkGenerateButton" type="button" data-en="Generate All Barcodes" data-ur="تمام بارکوڈ بنائیں">Generate All Barcodes</button>
+        <p id="bulkMessage" class="message" role="status"></p>
+        <div id="bulkResults" class="bulk-grid"></div>
+        <div class="actions no-print">
+          <button class="btn green" id="bulkPdfButton" type="button">Bulk PDF</button>
+          <button class="btn blue" id="bulkPrintButton" type="button">Print All</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scanner" class="panel">
+      <div class="card">
+        <h2 data-en="Barcode & QR Scanner" data-ur="بارکوڈ اور کیو آر اسکینر">Barcode & QR Scanner</h2>
+        <p class="sub" data-en="Use your device camera. Camera access requires HTTPS and permission." data-ur="اپنے موبائل کا کیمرہ استعمال کریں۔ کیمرے کے لیے HTTPS اور اجازت ضروری ہے۔">Use your device camera. Camera access requires HTTPS and permission.</p>
+        <div class="actions no-print"><button class="btn primary" id="startScannerButton" type="button">Start Scanner</button><button class="btn gray" id="stopScannerButton" type="button">Stop Scanner</button></div>
+        <div id="reader"></div>
+        <div class="field"><label for="scanResult">Scanned result</label><input id="scanResult" readonly placeholder="Scanned text will appear here"></div>
+        <button class="btn green no-print" id="copyScanButton" type="button">Copy Result</button>
+        <p id="scannerMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="label" class="panel">
+      <div class="card">
+        <h2 data-en="Label Design & Printing" data-ur="لیبل ڈیزائن اور پرنٹنگ">Label Design & Printing</h2>
+        <p class="sub" data-en="Create a simple product label with a barcode and price." data-ur="بارکوڈ اور قیمت کے ساتھ پروڈکٹ لیبل بنائیں۔">Create a simple product label with a barcode and price.</p>
+        <div class="field-grid">
+          <div class="field"><label for="productName">Product name</label><input id="productName" placeholder="Product name"></div>
+          <div class="field"><label for="productPrice">Price</label><input id="productPrice" placeholder="Price"></div>
+          <div class="field"><label for="labelCode">Barcode number</label><input id="labelCode" placeholder="Enter code"></div>
+          <div class="field"><label for="labelWidth">Label width (mm)</label><input id="labelWidth" type="number" value="60" min="20" max="200"></div>
+        </div>
+        <button class="btn primary wide no-print" id="makeLabelButton" type="button">Create Label</button>
+        <div id="printArea" class="label-preview">
+          <strong id="previewName">Product Name</strong>
+          <p id="previewPrice"></p>
+          <svg id="labelBarcode"></svg>
+        </div>
+        <button class="btn green wide no-print" id="printLabelButton" type="button">Print Label</button>
+        <p id="labelMessage" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="history" class="panel">
+      <div class="card">
+        <h2 data-en="Barcode History" data-ur="بارکوڈ ہسٹری">Barcode History</h2>
+        <p class="sub" data-en="Your recent codes are stored locally in this browser." data-ur="آپ کے حالیہ کوڈ اسی براؤزر میں محفوظ ہوتے ہیں۔">Your recent codes are stored locally in this browser.</p>
+        <div id="historyList"></div>
+        <button class="btn danger wide no-print" id="clearHistoryButton" type="button">Clear History</button>
+      </div>
+    </section>
+
+    <section class="feature-strip" aria-label="Features">
+      <div class="feature"><strong>Fast & simple</strong><span>Create codes in a clean, easy-to-use workspace.</span></div>
+      <div class="feature"><strong>Export & print</strong><span>Download your codes or prepare product labels.</span></div>
+      <div class="feature"><strong>Privacy friendly</strong><span>History is saved locally on your device.</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Easy Barcode Maker · Free online barcode and QR code tools<br>Made for mobile, tablet and desktop browsers.</footer>
+
+  <script>
+  (() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    let currentKind = "";
+    let currentValue = "";
+    let currentFormat = "CODE128";
+    let scanner = null;
+    let bulkCodes = [];
+    let language = "en";
+
+    const historyKey = "easyBarcodeMakerHistoryV2";
+    $("year").textContent = new Date().getFullYear();
+
+    function showMessage(id, message, success = false) {
+      const el = $(id);
+      el.textContent = message;
+      el.classList.toggle("success", success);
     }
 
-    currentValue = value;
-
-    $("placeholder").classList.add("hidden");
-
-    saveHistory(currentKind, value, currentFormat);
-
-  } catch (e) {
-
-    $("error").textContent = e.message || "Could not generate code.";
-
-    $("placeholder").classList.remove("hidden");
-
-  }
-
-}
-
-// ==================================
-// CONVERT SVG TO CANVAS
-// ==================================
-
-function svgToCanvas(svg) {
-
-  return new Promise((resolve, reject) => {
-
-    const xml = new XMLSerializer().serializeToString(svg);
-
-    const blob = new Blob([xml], {
-      type: "image/svg+xml;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const img = new Image();
-
-    img.onload = function() {
-
-      const canvas = document.createElement("canvas");
-
-      canvas.width = img.naturalWidth * 2;
-      canvas.height = img.naturalHeight * 2;
-
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = $("bgColor").value;
-
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      URL.revokeObjectURL(url);
-
-      resolve(canvas);
-
-    };
-
-    img.onerror = function() {
-
-      URL.revokeObjectURL(url);
-
-      reject(Error("Image conversion failed."));
-
-    };
-
-    img.src = url;
-
-  });
-
-}
-
-// ==================================
-// GET CURRENT CODE CANVAS
-// ==================================
-
-async function getCurrentCanvas() {
-
-  if (!currentKind) {
-    throw Error("Please generate a code first.");
-  }
-
-  if (currentKind === "barcode") {
-
-    return await svgToCanvas($("barcode"));
-
-  }
-
-  const qr = $("qrcode");
-
-  let canvas = qr.querySelector("canvas");
-
-  if (canvas) {
-    return canvas;
-  }
-
-  const img = qr.querySelector("img");
-
-  if (!img) {
-    throw Error("QR code is not ready.");
-  }
-
-  const result = document.createElement("canvas");
-
-  result.width = img.naturalWidth || img.width;
-  result.height = img.naturalHeight || img.height;
-
-  result.getContext("2d").drawImage(img, 0, 0);
-
-  return result;
-
-}
-
-// ==================================
-// SAVE FILE
-// ==================================
-
-function saveBlob(blob, filename) {
-
-  const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-
-  document.body.appendChild(a);
-
-  a.click();
-
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-
-}
-
-// ==================================
-// PNG DOWNLOAD
-// ==================================
-
-async function downloadPNG() {
-
-  try {
-
-    const canvas = await getCurrentCanvas();
-
-    canvas.toBlob(blob => {
-
-      if (blob) {
-        saveBlob(blob, "easy-barcode.png");
-      } else {
-        alert("PNG download failed.");
-      }
-
-    }, "image/png");
-
-  } catch (e) {
-
-    alert(e.message);
-
-  }
-
-}
-
-// ==================================
-// SVG DOWNLOAD
-// ==================================
-
-async function downloadSVG() {
-
-  try {
-
-    let svg;
-
-    if (currentKind === "barcode") {
-
-      if (!currentKind) {
-        throw Error("Generate a code first.");
-      }
-
-      svg = $("barcode").cloneNode(true);
-
-    } else if (currentKind === "qrcode") {
-
-      const canvas = await getCurrentCanvas();
-
-      svg = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "svg"
-      );
-
-      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-
-      svg.setAttribute("width", canvas.width);
-      svg.setAttribute("height", canvas.height);
-
-      const image = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "image"
-      );
-
-      image.setAttribute("width", canvas.width);
-      image.setAttribute("height", canvas.height);
-
-      image.setAttribute("href", canvas.toDataURL("image/png"));
-
-      svg.appendChild(image);
-
-    } else {
-
-      throw Error("Generate a code first.");
-
+    function librariesReady() {
+      if (typeof JsBarcode === "undefined") throw new Error("Barcode library is still loading. Please wait a moment and try again.");
     }
 
-    const xml = new XMLSerializer().serializeToString(svg);
+    function showTab(id) {
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === id));
+      document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.tab === id));
+      if (id === "history") renderHistory();
+      if (id !== "scanner") stopScanner();
+    }
 
-    const blob = new Blob([xml], {
-      type: "image/svg+xml"
+    document.querySelectorAll(".tab").forEach(button => {
+      button.addEventListener("click", () => showTab(button.dataset.tab));
     });
 
-    saveBlob(blob, "easy-code.svg");
-
-  } catch (e) {
-
-    alert(e.message);
-
-  }
-
-}
-
-// ==================================
-// PDF DOWNLOAD
-// ==================================
-
-async function downloadPDF() {
-
-  try {
-
-    const canvas = await getCurrentCanvas();
-
-    const { jsPDF } = window.jspdf;
-
-    const pdf = new jsPDF({
-      orientation: "landscape",
-      unit: "mm",
-      format: "a4"
+    $("type").addEventListener("change", () => {
+      const isQR = $("type").value === "qrcode";
+      $("barcodeOptions").classList.toggle("hidden", isQR);
+      $("qrOptions").classList.toggle("hidden", !isQR);
+      $("barcode").classList.add("hidden");
+      $("qrcode").replaceChildren();
+      $("placeholder").classList.remove("hidden");
+      $("error").textContent = "";
+      currentKind = "";
     });
 
-    const image = canvas.toDataURL("image/png");
-
-    const maxWidth = 240;
-    const maxHeight = 150;
-
-    const ratio = Math.min(
-      maxWidth / canvas.width,
-      maxHeight / canvas.height
-    );
-
-    const width = canvas.width * ratio;
-    const height = canvas.height * ratio;
-
-    pdf.addImage(
-      image,
-      "PNG",
-      20,
-      25,
-      width,
-      height
-    );
-
-    pdf.save("easy-barcode.pdf");
-
-  } catch (e) {
-
-    alert(e.message);
-
-  }
-
-}
-
-// ==================================
-// BARCODE HISTORY
-// ==================================
-
-function saveHistory(kind, value, format) {
-
-  try {
-
-    let list = JSON.parse(
-      localStorage.getItem("easyHistory") || "[]"
-    );
-
-    list.unshift({
-
-      kind: kind,
-
-      value: value,
-
-      format: format,
-
-      date: new Date().toLocaleString()
-
-    });
-
-    list = list.slice(0, 100);
-
-    localStorage.setItem(
-      "easyHistory",
-      JSON.stringify(list)
-    );
-
-  } catch (e) {
-
-    console.log("History could not be saved.");
-
-  }
-
-}
-
-function renderHistory() {
-
-  const list = JSON.parse(
-    localStorage.getItem("easyHistory") || "[]"
-  );
-
-  $("historyList").innerHTML = "";
-
-  if (!list.length) {
-
-    $("historyList").textContent = "No saved codes yet.";
-
-    return;
-
-  }
-
-  list.forEach(item => {
-
-    const div = document.createElement("div");
-
-    div.className = "history-item";
-
-    const info = document.createElement("div");
-
-    const strong = document.createElement("strong");
-
-    strong.textContent = item.value;
-
-    const small = document.createElement("div");
-
-    small.className = "small";
-
-    small.textContent = item.kind + " • " + item.date;
-
-    info.append(strong, small);
-
-    const btn = document.createElement("button");
-
-    btn.className = "blue";
-
-    btn.textContent = "Use";
-
-    btn.onclick = function() {
-
-      $("data").value = item.value;
-
-      $("type").value = item.kind;
-
-      $("type").dispatchEvent(new Event("change"));
-
-      if (item.kind === "barcode") {
-        $("format").value = item.format || "CODE128";
-      }
-
-      showTab(
-        "generator",
-        document.querySelector(".tabs button")
-      );
-
-      generateCode();
-
-    };
-
-    div.append(info, btn);
-
-    $("historyList").appendChild(div);
-
-  });
-
-}
-
-function clearHistory() {
-
-  if (confirm("Clear all saved history?")) {
-
-    localStorage.removeItem("easyHistory");
-
-    renderHistory();
-
-  }
-
-}
-
-// ==================================
-// BULK BARCODE GENERATOR
-// ==================================
-
-function generateBulk() {
-
-  const lines = $("bulkData").value
-    .split(/\r?\n/)
-    .map(x => x.trim())
-    .filter(Boolean);
-
-  const format = $("bulkFormat").value;
-
-  $("bulkResults").innerHTML = "";
-
-  $("bulkMessage").textContent = "";
-
-  bulkCodes = [];
-
-  if (!lines.length) {
-
-    $("bulkMessage").textContent = "Enter at least one number.";
-
-    return;
-
-  }
-
-  if (lines.length > 200) {
-
-    $("bulkMessage").textContent = "Maximum 200 codes at a time.";
-
-    return;
-
-  }
-
-  lines.forEach(value => {
-
-    const box = document.createElement("div");
-
-    box.className = "bulk-item";
-
-    const svg = document.createElementNS(
-      "http://www.w3.org/2000/svg",
-      "svg"
-    );
-
-    try {
-
-      validateBarcode(value, format);
-
-      JsBarcode(svg, value, {
-
-        format: format,
-
-        width: 2,
-
-        height: 65,
-
+    function validateBarcode(value, format) {
+      if (!value) throw new Error("Please enter a value.");
+      if (format === "EAN13" && !/^\d{12,13}$/.test(value)) throw new Error("EAN-13 requires 12 or 13 digits.");
+      if (format === "EAN8" && !/^\d{7,8}$/.test(value)) throw new Error("EAN-8 requires 7 or 8 digits.");
+      if (format === "UPC" && !/^\d{11,12}$/.test(value)) throw new Error("UPC-A requires 11 or 12 digits.");
+      if (format === "ITF14" && !/^\d{13,14}$/.test(value)) throw new Error("ITF-14 requires 13 or 14 digits.");
+    }
+
+    function renderBarcode(target, value, format, options = {}) {
+      librariesReady();
+      JsBarcode(target, value, {
+        format,
+        lineColor: options.lineColor || "#111827",
+        background: options.background || "#ffffff",
+        width: Number(options.width || 2),
+        height: Number(options.height || 80),
         displayValue: true,
-
-        margin: 8
-
+        margin: 10
       });
-
-      box.appendChild(svg);
-
-      $("bulkResults").appendChild(box);
-
-      bulkCodes.push({
-
-        value: value,
-
-        format: format,
-
-        svg: svg.cloneNode(true)
-
-      });
-
-      saveHistory("barcode", value, format);
-
-    } catch (e) {
-
-      const msg = document.createElement("p");
-
-      msg.className = "message";
-
-      msg.textContent = value + ": " + e.message;
-
-      box.appendChild(msg);
-
-      $("bulkResults").appendChild(box);
-
     }
 
-  });
-
-  $("bulkMessage").textContent =
-    bulkCodes.length + " barcode(s) generated.";
-
-}
-
-// ==================================
-// BULK PDF
-// ==================================
-
-async function downloadBulkPDF() {
-
-  if (!bulkCodes.length) {
-
-    alert("Generate bulk codes first.");
-
-    return;
-
-  }
-
-  try {
-
-    const { jsPDF } = window.jspdf;
-
-    const pdf = new jsPDF();
-
-    let y = 15;
-
-    for (let i = 0; i < bulkCodes.length; i++) {
-
-      const canvas = await svgToCanvas(
-        bulkCodes[i].svg
-      );
-
-      const img = canvas.toDataURL("image/png");
-
-      if (y > 255) {
-
-        pdf.addPage();
-
-        y = 15;
-
+    function saveHistory(kind, value, format) {
+      try {
+        const list = JSON.parse(localStorage.getItem(historyKey) || "[]");
+        list.unshift({ kind, value, format, date: new Date().toLocaleString() });
+        localStorage.setItem(historyKey, JSON.stringify(list.slice(0, 100)));
+      } catch (error) {
+        console.warn("History could not be saved.", error);
       }
-
-      pdf.addImage(img, "PNG", 15, y, 85, 25);
-
-      y += 35;
-
     }
 
-    pdf.save("bulk-barcodes.pdf");
+    function getHistory() {
+      try {
+        const value = JSON.parse(localStorage.getItem(historyKey) || "[]");
+        return Array.isArray(value) ? value : [];
+      } catch (_) { return []; }
+    }
 
-  } catch (e) {
+    function generateCode() {
+      const value = $("data").value.trim();
+      showMessage("error", "");
+      if (!value) { showMessage("error", "Please enter text or a number."); return; }
+      try {
+        $("qrcode").replaceChildren();
+        $("barcode").classList.add("hidden");
+        const kind = $("type").value;
+        if (kind === "barcode") {
+          const format = $("format").value;
+          validateBarcode(value, format);
+          renderBarcode($("barcode"), value, format, {
+            lineColor: $("barColor").value,
+            background: $("bgColor").value,
+            width: $("barWidth").value,
+            height: 90
+          });
+          $("barcode").classList.remove("hidden");
+          currentKind = "barcode";
+          currentFormat = format;
+        } else {
+          if (typeof QRCode === "undefined") throw new Error("QR library is still loading. Please try again.");
+          new QRCode($("qrcode"), {
+            text: value, width: Number($("qrSize").value), height: Number($("qrSize").value),
+            colorDark: $("qrColor").value, colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.H
+          });
+          currentKind = "qrcode";
+        }
+        currentValue = value;
+        $("placeholder").classList.add("hidden");
+        saveHistory(currentKind, value, currentFormat);
+      } catch (error) {
+        currentKind = "";
+        showMessage("error", error.message || "Could not generate this code.");
+        $("placeholder").classList.remove("hidden");
+      }
+    }
+    $("generateButton").addEventListener("click", generateCode);
+    $("data").addEventListener("keydown", event => { if (event.key === "Enter") generateCode(); });
 
-    alert("Bulk PDF could not be created: " + e.message);
+    function saveBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = filename;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
 
-  }
+    function getQrCanvas() {
+      const node = $("qrcode");
+      const canvas = node.querySelector("canvas");
+      if (canvas) return canvas;
+      const img = node.querySelector("img");
+      if (!img) throw new Error("Generate a QR code first.");
+      const canvas2 = document.createElement("canvas");
+      canvas2.width = img.naturalWidth || Number($("qrSize").value);
+      canvas2.height = img.naturalHeight || Number($("qrSize").value);
+      canvas2.getContext("2d").drawImage(img, 0, 0);
+      return canvas2;
+    }
 
-}
+    function svgToCanvas(svg, background = "#ffffff") {
+      return new Promise((resolve, reject) => {
+        const xml = new XMLSerializer().serializeToString(svg);
+        const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, img.naturalWidth * 2);
+          canvas.height = Math.max(1, img.naturalHeight * 2);
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = background; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url); resolve(canvas);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not convert SVG to image.")); };
+        img.src = url;
+      });
+    }
 
-// ==================================
-// LABEL DESIGN
-// ==================================
+    async function getCurrentCanvas() {
+      if (!currentKind) throw new Error("Please generate a code first.");
+      if (currentKind === "barcode") return svgToCanvas($("barcode"), $("bgColor").value);
+      return getQrCanvas();
+    }
 
-function makeLabel() {
-
-  const value = $("labelCode").value.trim();
-
-  if (!value) {
-
-    alert("Enter a barcode number.");
-
-    return;
-
-  }
-
-  try {
-
-    $("previewName").textContent =
-      $("productName").value || "Product";
-
-    $("previewPrice").textContent =
-      $("productPrice").value;
-
-    $("printArea").style.width =
-      $("labelWidth").value + "mm";
-
-    JsBarcode("#labelBarcode", value, {
-
-      format: "CODE128",
-
-      width: 2,
-
-      height: 60,
-
-      displayValue: true
-
+    $("pngButton").addEventListener("click", async () => {
+      try {
+        const canvas = await getCurrentCanvas();
+        canvas.toBlob(blob => blob ? saveBlob(blob, "easy-barcode.png") : alert("PNG export failed."), "image/png");
+      } catch (error) { alert(error.message); }
     });
 
-  } catch (e) {
+    $("svgButton").addEventListener("click", async () => {
+      try {
+        if (!currentKind) throw new Error("Generate a code first.");
+        let svg;
+        if (currentKind === "barcode") {
+          svg = $("barcode").cloneNode(true);
+          svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        } else {
+          const canvas = getQrCanvas();
+          svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+          svg.setAttribute("width", canvas.width); svg.setAttribute("height", canvas.height);
+          const image = document.createElementNS("http://www.w3.org/2000/svg", "image");
+          image.setAttribute("width", canvas.width); image.setAttribute("height", canvas.height);
+          image.setAttribute("href", canvas.toDataURL("image/png"));
+          svg.appendChild(image);
+        }
+        saveBlob(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }), "easy-code.svg");
+      } catch (error) { alert(error.message); }
+    });
 
-    alert("Could not create label: " + e.message);
+    $("pdfButton").addEventListener("click", async () => {
+      try {
+        const canvas = await getCurrentCanvas();
+        if (!window.jspdf) throw new Error("PDF library is still loading. Please try again.");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+        const ratio = Math.min(250 / canvas.width, 160 / canvas.height);
+        pdf.addImage(canvas.toDataURL("image/png"), "PNG", 20, 25, canvas.width * ratio, canvas.height * ratio);
+        pdf.save("easy-barcode.pdf");
+      } catch (error) { alert(error.message); }
+    });
 
-  }
+    function generateBulk() {
+      const lines = $("bulkData").value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+      const format = $("bulkFormat").value;
+      $("bulkResults").replaceChildren();
+      showMessage("bulkMessage", "");
+      bulkCodes = [];
+      if (!lines.length) { showMessage("bulkMessage", "Enter at least one number."); return; }
+      if (lines.length > 200) { showMessage("bulkMessage", "Maximum 200 codes per batch."); return; }
 
-}
+      let invalidCount = 0;
+      lines.forEach(value => {
+        const box = document.createElement("div");
+        box.className = "bulk-item";
+        const title = document.createElement("div");
+        title.className = "code-value";
+        title.textContent = value;
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        try {
+          validateBarcode(value, format);
+          renderBarcode(svg, value, format, { width: 2, height: 65 });
+          box.append(title, svg);
+          bulkCodes.push({ value, format, svg: svg.cloneNode(true) });
+          saveHistory("barcode", value, format);
+        } catch (error) {
+          invalidCount++;
+          const errorText = document.createElement("p");
+          errorText.className = "message";
+          errorText.textContent = error.message;
+          box.append(title, errorText);
+        }
+        $("bulkResults").appendChild(box);
+      });
+      const msg = `${bulkCodes.length} barcode(s) generated successfully.${invalidCount ? ` ${invalidCount} invalid line(s) skipped.` : ""}`;
+      showMessage("bulkMessage", msg, bulkCodes.length > 0);
+    }
+    $("bulkGenerateButton").addEventListener("click", generateBulk);
 
-// ==================================
-// PRINT FUNCTIONS
-// ==================================
+    $("bulkPdfButton").addEventListener("click", async () => {
+      if (!bulkCodes.length) { alert("Generate bulk barcodes first."); return; }
+      try {
+        if (!window.jspdf) throw new Error("PDF library is still loading.");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        let y = 14;
+        for (let i = 0; i < bulkCodes.length; i++) {
+          const canvas = await svgToCanvas(bulkCodes[i].svg);
+          const image = canvas.toDataURL("image/png");
+          const imageWidth = 82, imageHeight = Math.min(25, imageWidth * canvas.height / canvas.width);
+          if (y + imageHeight + 12 > 285) { pdf.addPage(); y = 14; }
+          pdf.setFontSize(9); pdf.text(bulkCodes[i].value, 15, y);
+          pdf.addImage(image, "PNG", 15, y + 2, imageWidth, imageHeight);
+          y += imageHeight + 13;
+        }
+        pdf.save("bulk-barcodes.pdf");
+      } catch (error) { alert("Bulk PDF failed: " + error.message); }
+    });
 
-function printLabel() {
+    $("bulkPrintButton").addEventListener("click", () => {
+      if (!bulkCodes.length) { alert("Generate bulk barcodes first."); return; }
+      document.body.classList.add("print-bulk");
+      window.print();
+      document.body.classList.remove("print-bulk");
+    });
 
-  if (!$("labelBarcode").innerHTML.trim()) {
-
-    alert("Create a label first.");
-
-    return;
-
-  }
-
-  document.body.classList.add("print-label");
-
-  window.print();
-
-  document.body.classList.remove("print-label");
-
-}
-
-function printBulk() {
-
-  if (!bulkCodes.length) {
-
-    alert("Generate bulk barcodes first.");
-
-    return;
-
-  }
-
-  document.body.classList.add("print-bulk");
-
-  window.print();
-
-  document.body.classList.remove("print-bulk");
-
-}
-
-// ==================================
-// BARCODE & QR SCANNER
-// ==================================
-
-async function startScanner() {
-
-  if (!window.Html5Qrcode) {
-
-    alert("Scanner library could not load.");
-
-    return;
-
-  }
-
-  try {
-
-    if (scanner) {
-
-      await stopScanner();
-
+    async function startScanner() {
+      showMessage("scannerMessage", "");
+      if (typeof Html5Qrcode === "undefined") { showMessage("scannerMessage", "Scanner library is still loading. Please try again."); return; }
+      try {
+        await stopScanner();
+        scanner = new Html5Qrcode("reader");
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 180 } },
+          async decodedText => {
+            $("scanResult").value = decodedText;
+            showMessage("scannerMessage", "Code scanned successfully.", true);
+            await stopScanner();
+          },
+          () => {}
+        );
+      } catch (error) {
+        showMessage("scannerMessage", "Camera could not start. Allow camera permission and open this site over HTTPS.");
+        await stopScanner();
+      }
     }
 
-    scanner = new Html5Qrcode("reader");
-
-    await scanner.start(
-
-      { facingMode: "environment" },
-
-      {
-
-        fps: 10,
-
-        qrbox: {
-          width: 250,
-          height: 180
-        }
-
-      },
-
-      async text => {
-
-        $("scanResult").value = text;
-
-        await stopScanner();
-
-      },
-
-      () => {}
-
-    );
-
-  } catch (e) {
-
-    alert(
-      "Camera could not start. Allow camera permission and use HTTPS."
-    );
-
-  }
-
-}
-
-async function stopScanner() {
-
-  if (scanner) {
-
-    try {
-
-      if (scanner.isScanning) {
-
-        await scanner.stop();
-
+    async function stopScanner() {
+      if (!scanner) return;
+      try {
+        if (scanner.isScanning) await scanner.stop();
+        await scanner.clear();
+      } catch (_) {}
+      scanner = null;
+    }
+    $("startScannerButton").addEventListener("click", startScanner);
+    $("stopScannerButton").addEventListener("click", stopScanner);
+    $("copyScanButton").addEventListener("click", async () => {
+      const value = $("scanResult").value;
+      if (!value) { showMessage("scannerMessage", "There is no scanned result to copy."); return; }
+      try {
+        await navigator.clipboard.writeText(value);
+        showMessage("scannerMessage", "Result copied.", true);
+      } catch (_) {
+        $("scanResult").select();
+        showMessage("scannerMessage", "Select and copy the result manually.");
       }
+    });
 
-      scanner.clear();
+    function makeLabel() {
+      const value = $("labelCode").value.trim();
+      const width = Number($("labelWidth").value);
+      showMessage("labelMessage", "");
+      if (!value) { showMessage("labelMessage", "Enter a barcode number."); return; }
+      if (!Number.isFinite(width) || width < 20 || width > 200) { showMessage("labelMessage", "Label width must be between 20 and 200 mm."); return; }
+      try {
+        renderBarcode($("labelBarcode"), value, "CODE128", { width: 2, height: 60 });
+        $("previewName").textContent = $("productName").value.trim() || "Product";
+        $("previewPrice").textContent = $("productPrice").value.trim();
+        $("printArea").style.width = width + "mm";
+        showMessage("labelMessage", "Label created successfully.", true);
+      } catch (error) { showMessage("labelMessage", error.message); }
+    }
+    $("makeLabelButton").addEventListener("click", makeLabel);
+    $("printLabelButton").addEventListener("click", () => {
+      if (!$("labelBarcode").innerHTML.trim()) { alert("Create a label first."); return; }
+      document.body.classList.add("print-label");
+      window.print();
+      document.body.classList.remove("print-label");
+    });
 
-    } catch (e) {}
+    function renderHistory() {
+      const list = getHistory();
+      const root = $("historyList");
+      root.replaceChildren();
+      if (!list.length) {
+        const empty = document.createElement("p");
+        empty.className = "sub";
+        empty.textContent = "No saved codes yet.";
+        root.appendChild(empty);
+        return;
+      }
+      list.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        const info = document.createElement("div");
+        const value = document.createElement("div");
+        value.className = "history-value";
+        value.textContent = item.value || "";
+        const meta = document.createElement("div");
+        meta.className = "history-meta";
+        meta.textContent = `${item.kind || "barcode"} · ${item.date || ""}`;
+        info.append(value, meta);
+        const use = document.createElement("button");
+        use.className = "btn blue";
+        use.type = "button";
+        use.textContent = "Use";
+        use.addEventListener("click", () => {
+          $("data").value = item.value || "";
+          $("type").value = item.kind === "qrcode" ? "qrcode" : "barcode";
+          $("type").dispatchEvent(new Event("change"));
+          if (item.kind !== "qrcode") $("format").value = item.format || "CODE128";
+          showTab("generator");
+          generateCode();
+        });
+        row.append(info, use);
+        root.appendChild(row);
+      });
+    }
 
-    scanner = null;
+    $("clearHistoryButton").addEventListener("click", () => {
+      if (confirm("Clear all saved history on this device?")) {
+        localStorage.removeItem(historyKey);
+        renderHistory();
+      }
+    });
 
-  }
+    $("languageButton").addEventListener("click", () => {
+      language = language === "en" ? "ur" : "en";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ur" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-en][data-ur]").forEach(element => {
+        element.textContent = element.getAttribute(`data-${language}`);
+      });
+      $("subtitle").textContent = language === "ur" ? "بارکوڈ اور کیو آر کوڈ جنریٹر" : "Barcode & QR Code Generator";
+      $("languageButton").textContent = language === "ur" ? "English" : "اردو / English";
+    });
 
-}
-
-function copyScan() {
-
-  const value = $("scanResult").value;
-
-  if (!value) {
-
-    alert("No scanned result.");
-
-    return;
-
-  }
-
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-
-    navigator.clipboard.writeText(value)
-      .then(() => alert("Copied!"))
-      .catch(() => alert(value));
-
-  } else {
-
-    alert(value);
-
-  }
-
-}
-
-// ==================================
-// URDU & ENGLISH LANGUAGE
-// ==================================
-
-function toggleLanguage() {
-
-  language = language === "en" ? "ur" : "en";
-
-  document.documentElement.lang = language;
-
-  document.documentElement.dir =
-    language === "ur" ? "rtl" : "ltr";
-
-  document.querySelectorAll("[data-en]").forEach(el => {
-
-    el.textContent = el.getAttribute("data-" + language);
-
-  });
-
-  $("subtitle").textContent =
-    language === "ur"
-      ? "بارکوڈ اور کیو آر کوڈ جنریٹر"
-      : "Barcode & QR Code Generator";
-
-  document.querySelector(".lang").textContent =
-    language === "ur"
-      ? "English"
-      : "اردو / English";
-
-}
-
-</script>
-
+    // Generate the pre-filled sample batch once the barcode library has loaded.
+    window.addEventListener("load", () => {
+      if (typeof JsBarcode !== "undefined") generateBulk();
+    });
+  })();
+  </script>
 </body>
 </html>
